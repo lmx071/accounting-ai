@@ -1,0 +1,1067 @@
+html
+
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>纸间账本 · 对话即记账</title>
+<meta name="description" content="说一句话就记好一笔账。数据只存在你自己的电脑里。" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- 背景：WebGL 海面，跟着滚动沉入水下 -->
+<canvas id="ocean" aria-hidden="true"></canvas>
+
+<header class="topnav" id="topnav">
+  <a class="brand" href="#top">纸间账本</a>
+  <nav class="links">
+    <a href="#stats">数据</a>
+    <a href="#flow">记账</a>
+    <a href="#local">本地</a>
+    <a href="#about">关于</a>
+  </nav>
+  <a class="cta" href="#flow">开始记账</a>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="o-hero">
+    <p class="o-eyebrow">对话即记账 · 本地优先</p>
+    <h1 class="o-h1">把每一笔，<br />交给一句话。</h1>
+    <p class="o-lede">说「昨天打车 28」，剩下的交给我。<br />数据只存在你自己的电脑里。</p>
+    <div class="o-actions">
+      <a class="o-cta" href="#flow">开始记账</a>
+      <a class="o-ghost" href="#stats">看看示例总览</a>
+    </div>
+    <div class="o-bottom">
+      <span>本地 SQLite · 不上传 · 随时可导出</span>
+      <a class="o-scrollhint" href="#stats">往下滚，沉进海里 <span class="arrow">↓</span></a>
+    </div>
+  </section>
+
+  <!-- 数据 -->
+  <section class="o-section" id="stats">
+    <div class="o-rowhead">
+      <h2 class="o-h2">这个月</h2>
+      <span class="o-muted">2026 年 11 月 · 示例数据</span>
+    </div>
+
+    <div class="o-cards">
+      <article class="o-card">
+        <p class="o-value">¥8,791</p>
+        <p class="o-label">本月支出</p>
+        <p class="o-note">按分类、按天都能拆开看</p>
+      </article>
+      <article class="o-card">
+        <p class="o-value">32</p>
+        <p class="o-label">记账笔数</p>
+        <p class="o-note">平均每条 6 秒说完</p>
+      </article>
+      <article class="o-card">
+        <p class="o-value">19 分钟</p>
+        <p class="o-label">省下的时间</p>
+        <p class="o-note">不用打开表格、不用对账</p>
+      </article>
+    </div>
+
+    <article class="o-chartcard">
+      <div class="o-rowhead">
+        <h3 class="o-h3">近 30 天支出</h3>
+        <span class="o-muted">单日最高 ¥4,046</span>
+      </div>
+      <svg class="o-spark" viewBox="0 0 640 140" preserveAspectRatio="none" role="img"
+           aria-label="近 30 天每日支出折线图">
+        <defs>
+          <linearGradient id="fillBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4C6FFF" stop-opacity="0.20" />
+            <stop offset="100%" stop-color="#4C6FFF" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="o-spark-fill" fill="url(#fillBlue)"
+              d="M0,118 L22,110 L44,114 L66,96 L88,108 L110,112 L132,104 L154,110 L176,100 L198,106
+                 L220,102 L242,110 L264,96 L286,104 L308,22 L330,96 L352,72 L374,88 L396,100 L418,104
+                 L440,96 L462,102 L484,94 L506,100 L528,96 L550,104 L572,98 L594,90 L616,100 L640,44
+                 L640,140 L0,140 Z" />
+        <path class="o-spark-line" fill="none" stroke="#4C6FFF" stroke-width="2"
+              stroke-linejoin="round" stroke-linecap="round"
+              d="M0,118 L22,110 L44,114 L66,96 L88,108 L110,112 L132,104 L154,110 L176,100 L198,106
+                 L220,102 L242,110 L264,96 L286,104 L308,22 L330,96 L352,72 L374,88 L396,100 L418,104
+                 L440,96 L462,102 L484,94 L506,100 L528,96 L550,104 L572,98 L594,90 L616,100 L640,44" />
+        <circle class="o-spark-dot" cx="308" cy="22" r="4" fill="#4C6FFF" />
+      </svg>
+      <div class="o-axis">
+        <span>10-26</span><span>11-02</span><span>11-09</span><span>11-16</span><span>11-23</span><span>11-25</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- 记账：这一块是纯前端演示，没有后端 -->
+  <section class="o-section" id="flow">
+    <div class="o-rowhead">
+      <h2 class="o-h2">记账</h2>
+      <span class="o-muted">这一步是纯前端演示：不会真的写库</span>
+    </div>
+
+    <form class="o-composer" id="composer" autocomplete="off">
+      <label class="o-sr" for="say">说一句话</label>
+      <input id="say" name="say" type="text"
+             placeholder="说一句话记账，例如「午饭 32，打车 28，咖啡 19」" />
+      <button class="o-send" type="submit" aria-label="记账">↑</button>
+    </form>
+
+    <div class="o-chips" id="chips">
+      <button type="button" class="o-chip" data-text="昨天打车 28">昨天打车 28</button>
+      <button type="button" class="o-chip" data-text="午饭 32，打车 28，咖啡 19">三笔混写</button>
+      <button type="button" class="o-chip" data-text="工资到账 12000">工资到账</button>
+    </div>
+
+    <div class="o-drafts" id="drafts" hidden></div>
+    <p class="o-empty" id="empty">还没有待确认的卡片。上面写一句试试。</p>
+  </section>
+
+  <!-- 本地 -->
+  <section class="o-section" id="local">
+    <div class="o-split">
+      <div>
+        <h2 class="o-h2">数据在你自己的电脑里</h2>
+        <p class="o-lede">没有云端、没有账号。所有流水、预算、小票都写在本机的
+          <code>data/bookkeeping.db</code> 里，想备份就复制这个文件。</p>
+      </div>
+      <ul class="o-facts">
+        <li><span>存储</span><b>SQLite 单文件</b></li>
+        <li><span>上传</span><b>完全不联网</b></li>
+        <li><span>导出</span><b>CSV · UTF-8 BOM</b></li>
+        <li><span>删除</span><b>删掉 data 目录即可</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="o-footer" id="about">
+    <span>纸间账本 · 前端演示页（背景是 WebGL 画的，不是视频）</span>
+    <span>纯 HTML / CSS / JS，无框架、无构建</span>
+  </footer>
+</main>
+
+<script src="js/ocean-core.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
+
+css
+
+
+/* 纸间账本 · 前端演示页
+   字：系统字体栈（中文优先苹方/思源，标题走宋体衬线）
+   色：唯一强调色 #4C6FFF；超支 #C75C3C；其余灰度 */
+
+:root {
+  --ink: #111111;
+  --body: #4A4A4A;
+  --muted: #9A9A9A;
+  --line: #EBEBE9;
+  --white: #FFFFFF;
+  --blue: #4C6FFF;
+  --danger: #C75C3C;
+  --serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "SimSun", serif;
+  --sans: -apple-system, "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+  --mono: "SF Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #04121d;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 背景画布：固定铺满，内容盖在上面
+   canvas 下面垫一层同样的天色/海色渐变——WebGL 不可用时它就是兜底背景 */
+#ocean {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  z-index: 0;
+  background:
+    linear-gradient(to bottom,
+      #6f9cc4 0%,
+      #a8c4d6 30%,
+      #e8d3b4 47%,
+      #f0c391 52%,
+      #233f55 52.5%,
+      #0d2130 74%,
+      #04121d 100%);
+}
+
+main, .topnav { position: relative; z-index: 1; }
+
+/* ---------- 顶部导航 ---------- */
+.topnav {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  height: 64px;
+  padding: 0 48px;
+  color: #fff;
+  transition: background .3s ease, border-color .3s ease, backdrop-filter .3s ease;
+  border-bottom: 1px solid transparent;
+}
+.topnav.is-stuck {
+  background: rgba(4, 18, 29, 0.62);
+  backdrop-filter: blur(14px);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+.brand {
+  margin-right: auto;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-decoration: none;
+}
+.links { display: flex; gap: 34px; }
+.links a {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+.links a:hover { color: #fff; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #F6F1E7;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.cta:hover { transform: translateY(-1px); background: #fff; }
+
+/* ---------- 首屏 ---------- */
+.o-hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  padding: 92px 48px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #fff;
+}
+/* 左侧暗色渐变，保证白字在亮天空上也读得清 */
+.o-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, rgba(3, 14, 24, 0.62) 0%, rgba(3, 14, 24, 0.28) 42%, rgba(3, 14, 24, 0) 68%),
+    linear-gradient(to bottom, rgba(3, 14, 24, 0.42) 0%, rgba(3, 14, 24, 0) 28%, rgba(3, 14, 24, 0.52) 100%);
+  pointer-events: none;
+}
+
+.o-eyebrow {
+  margin: 0 0 26px;
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.o-h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.9rem, 78px);
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  max-width: 16ch;
+}
+
+.o-lede {
+  margin: 28px 0 0;
+  max-width: 620px;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.o-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.o-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  min-width: 200px;
+  padding: 0 30px;
+  border-radius: 999px;
+  background: #F6F1E7;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.o-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2); }
+
+.o-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #fff;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+.o-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.7); }
+
+.o-bottom {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.02em;
+}
+.o-scrollhint { color: inherit; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.o-scrollhint .arrow { animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* ---------- 内容区（水下） ---------- */
+.o-section {
+  padding: 96px 48px 40px;
+  color: #fff;
+}
+.o-section:last-of-type { padding-bottom: 80px; }
+
+.o-rowhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.o-h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+.o-h3 { margin: 0; font-size: 1.0625rem; font-weight: 600; color: #fff; }
+.o-muted { font-size: 0.8125rem; color: rgba(255, 255, 255, 0.55); }
+
+.o-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.o-card {
+  padding: 28px 30px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+.o-value {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 2.35rem;
+  line-height: 1.1;
+  color: #fff;
+}
+.o-label { margin: 10px 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.78); }
+.o-note {
+  margin: 18px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.o-chartcard {
+  margin-top: 24px;
+  padding: 26px 30px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+.o-spark { width: 100%; height: 150px; display: block; }
+.o-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ---------- 记账演示 ---------- */
+.o-composer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+.o-composer input {
+  flex: 1;
+  height: 46px;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  outline: none;
+}
+.o-composer input::placeholder { color: #A8A8A8; }
+.o-send {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform .15s ease;
+}
+.o-send:hover { transform: translateY(-1px); }
+
+.o-chips { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+.o-chip {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+.o-chip:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.6); }
+
+.o-empty { margin: 26px 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.5); }
+
+.o-drafts { display: grid; gap: 16px; margin-top: 26px; }
+.o-draft {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  animation: rise .32s ease both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.o-draft .amount { font-family: var(--serif); font-size: 1.5rem; min-width: 92px; }
+.o-draft .meta { flex: 1; font-size: 0.875rem; color: rgba(255, 255, 255, 0.66); }
+.o-draft .cat {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 0.8125rem;
+}
+.o-draft button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+.o-draft button.primary { background: #F6F1E7; border-color: #F6F1E7; color: var(--ink); font-weight: 600; }
+
+/* ---------- 本地 / 页脚 ---------- */
+.o-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+.o-split .o-lede { margin-top: 20px; color: rgba(255, 255, 255, 0.72); }
+.o-split code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.14);
+}
+.o-facts { list-style: none; margin: 0; padding: 0; }
+.o-facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.875rem;
+}
+.o-facts li span { color: rgba(255, 255, 255, 0.55); }
+.o-facts li b { font-weight: 600; color: #fff; }
+
+.o-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 40px 48px 56px;
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.42);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.o-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 900px) {
+  .topnav { padding: 0 22px; gap: 18px; }
+  .links { display: none; }
+  .o-hero { padding: 64px 22px 32px; }
+  .o-section { padding: 64px 22px 24px; }
+  .o-cards { grid-template-columns: 1fr; }
+  .o-split { grid-template-columns: 1fr; gap: 32px; }
+  .o-footer { flex-direction: column; padding: 32px 22px 44px; }
+  .o-h1 { font-size: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .o-scrollhint .arrow { animation: none; }
+}
+
+js
+
+
+/**
+ * 海洋首屏背景（WebGL1，无依赖）。
+ *
+ * 风格化的「黄昏海面 → 沉入水下」：不是写实照片，而是用渐变 + 等深线
+ * 画出海的层次，配合滚动驱动的 dive 参数完成「滚动入海」。
+ *
+ *   - dive = 0：黄昏天空 + 深蓝海面 + 太阳光路
+ *   - dive = 1：整屏沉到水下，光柱从水面透下来
+ *
+ *   const ocean = createOcean(canvas, { dive: 0 });
+ *   ocean.setDive(0.4);
+ */
+
+const VERT = `
+attribute vec2 aPos;
+varying vec2 vUv;
+void main() {
+  vUv = aPos * 0.5 + 0.5;
+  gl_Position = vec4(aPos, 0.0, 1.0);
+}
+`;
+
+const FRAG = `
+precision highp float;
+
+uniform vec2  uRes;
+uniform float uTime;
+uniform float uDive;      // 0 = 海面上, 1 = 水下
+uniform vec2  uSun;       // 太阳位置（uv 空间，y 向下）
+uniform float uWarm;      // 黄昏强度
+uniform float uGrain;     // 颗粒感
+
+varying vec2 vUv;
+
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+float noise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}
+
+float fbm(vec2 p) {
+  float s = 0.0;
+  float amp = 0.5;
+  for (int i = 0; i < 4; i++) {
+    s += amp * noise(p);
+    p *= 2.03;
+    amp *= 0.5;
+  }
+  return s;
+}
+
+vec3 sky(vec2 uv) {
+  float y = clamp(uv.y, 0.0, 1.0);
+  vec3 top = vec3(0.30, 0.50, 0.72);
+  vec3 mid = vec3(0.66, 0.79, 0.90);
+  vec3 low = vec3(0.99, 0.83, 0.63);
+
+  vec3 col = mix(top, mid, smoothstep(0.0, 0.50, y));
+  col = mix(col, low, smoothstep(0.20, 0.64, y) * uWarm);
+
+  // 云：分层噪声，越靠近地平线越亮
+  float cloud = fbm(vec2(uv.x * 2.2 + uTime * 0.005, y * 3.2 - uTime * 0.003));
+  cloud = smoothstep(0.50, 0.90, cloud) * smoothstep(0.96, 0.34, y);
+  vec3 cloudCol = mix(vec3(0.99, 0.98, 0.96), vec3(1.0, 0.88, 0.74), smoothstep(0.12, 0.60, y));
+  col = mix(col, cloudCol, cloud * 0.75);
+
+  // 太阳与光晕
+  vec2 d = (uv - uSun) * vec2(uRes.x / uRes.y, 1.0);
+  float r = length(d);
+  col += vec3(1.0, 0.80, 0.52) * exp(-r * 5.5) * 0.32 * uWarm;
+  col += vec3(1.0, 0.86, 0.62) * exp(-r * 26.0) * 0.55 * uWarm;
+  col += vec3(1.0, 0.97, 0.90) * smoothstep(0.016, 0.004, r) * 0.95;
+  return col;
+}
+
+// 等深线：把 sines 叠成一个「水面高度场」，取出它的零等值线当线条
+float waveField(vec2 p, float t) {
+  float v = 0.0;
+  v += sin(p.x * 1.35 + p.y * 0.55 + t * 0.55) * 0.55;
+  v += sin(p.x * 2.30 - p.y * 1.10 + t * 0.42) * 0.28;
+  v += sin(p.x * 4.10 + p.y * 1.90 - t * 0.72) * 0.13;
+  v += (fbm(vec2(p.x * 0.7, p.y * 0.9 + t * 0.06)) - 0.5) * 0.9;
+  return v;
+}
+
+vec3 surface(vec2 uv, float wl) {
+  float d = max(uv.y - wl, 0.0001);
+  float depth = clamp(d / max(1.0 - wl, 0.0001), 0.0, 1.0);
+  float t = uTime;
+
+  // 透视：靠近水平线（远景）横向被压缩，越靠近镜头（近景）越舒展
+  float persp = 1.0 / (d + 0.11);
+  float x = (uv.x - 0.5) * persp * 1.25;
+  float z = persp * 0.42;
+
+  // 底色：远处近乎天空的倒影，近处沉到墨蓝
+  vec3 far = vec3(0.34, 0.51, 0.60);
+  vec3 mid = vec3(0.085, 0.235, 0.325);
+  vec3 near = vec3(0.020, 0.075, 0.130);
+  vec3 col = mix(far, mid, smoothstep(0.0, 0.26, depth));
+  col = mix(col, near, smoothstep(0.20, 0.95, depth));
+  col = mix(col, sky(vec2(uv.x, wl * 0.9)) * 0.92, pow(1.0 - depth, 8.0) * 0.9);
+
+  // 太阳在海面拉出的光路（越近越宽）
+  float bandW = 0.05 + 0.42 * depth * depth;
+  float band = exp(-pow((uv.x - uSun.x) / bandW, 2.0));
+
+  // 等深线：只在中近景出现，越远越细越淡
+  float f = waveField(vec2(x * 1.15, z * 1.25), t);
+  float lineD = abs(fract(f * 3.2) - 0.5);
+  float lineW = mix(0.010, 0.038, depth);
+  float line = smoothstep(lineW, 0.0, lineD);
+  line *= smoothstep(0.02, 0.30, depth) * (1.0 - smoothstep(0.86, 1.0, depth));
+
+  vec3 lineCol = mix(vec3(0.55, 0.75, 0.88), vec3(1.0, 0.86, 0.62), band);
+  col += lineCol * line * (0.035 + band * 0.10) * 0.9;
+
+  // 光路上的柔光与碎光
+  col += vec3(1.0, 0.84, 0.60) * band * pow(1.0 - depth, 2.0) * 0.26 * uWarm;
+
+  vec2 sp = vec2(x * 10.0, z * 6.0 - t * 0.9);
+  vec2 cell = floor(sp);
+  float rnd = hash(cell);
+  float dotMask = smoothstep(0.93, 1.0, rnd);
+  vec2 off = vec2(hash(cell + 3.1), hash(cell + 7.7)) - 0.5;
+  float dotDist = length(fract(sp) - 0.5 - off * 0.4);
+  float sparkle = dotMask * smoothstep(0.30, 0.04, dotDist);
+  sparkle *= 0.4 + 0.6 * sin(t * 2.6 + rnd * 28.0);
+  col += vec3(1.0, 0.90, 0.72) * sparkle * band * (1.0 - depth * 0.5) * 0.75 * uWarm;
+  return col;
+}
+
+vec3 underwater(vec2 uv, float wl) {
+  // 水下时水面留在画面顶部一点，让「刚沉下去」这件事看得见
+  float surfaceY = max(wl, -0.03);
+  float depth = clamp((uv.y - surfaceY) / 1.25, 0.0, 1.0);
+
+  vec3 top = vec3(0.20, 0.58, 0.66);
+  vec3 mid = vec3(0.055, 0.26, 0.38);
+  vec3 bottom = vec3(0.010, 0.055, 0.105);
+  vec3 col = mix(top, mid, smoothstep(0.0, 0.50, depth));
+  col = mix(col, bottom, smoothstep(0.42, 1.0, depth));
+
+  // 头顶的水面：一块亮银色的光
+  float nearSurf = exp(-max(uv.y - surfaceY, 0.0) * 7.0);
+  col += vec3(0.75, 0.93, 1.0) * nearSurf * 0.30;
+
+  // 光柱：从太阳那一侧斜着插下来
+  float ang = atan(uv.x - uSun.x, max(uv.y - surfaceY, 0.05));
+  float n1 = fbm(vec2(ang * 2.6 + uTime * 0.05, uv.y * 0.8 - uTime * 0.05));
+  float n2 = fbm(vec2(ang * 5.5 - uTime * 0.04, uv.y * 1.4));
+  float rays = smoothstep(0.42, 0.95, n1) * 0.85 + smoothstep(0.55, 0.98, n2) * 0.55;
+  float band = exp(-pow((uv.x - uSun.x) / 0.66, 2.0));
+  col += vec3(1.0, 0.90, 0.70) * rays * band * exp(-depth * 1.15) * 0.75 * uWarm;
+
+  // 水面附近的波光：细亮线
+  float f = waveField(vec2((uv.x - 0.5) * 3.0, (uv.y - surfaceY) * 4.4), uTime * 0.8);
+  float caus = smoothstep(0.032, 0.0, abs(fract(f * 2.6) - 0.5));
+  caus *= smoothstep(0.50, 0.0, depth);
+  col += vec3(0.72, 0.94, 1.0) * caus * 0.14;
+
+  return col;
+}
+
+void main() {
+  // vUv 的 y 向上，这里翻成「y 向下、0 在顶部」的屏幕坐标
+  vec2 uv = vec2(vUv.x, 1.0 - vUv.y);
+  float t = uTime;
+  float dive = clamp(uDive, 0.0, 1.0);
+
+  // 水线：随着 dive 一路抬到画面外，并带一点点起伏
+  float baseWl = mix(0.635, -0.42, pow(dive, 0.82));
+  float wl = baseWl + sin(uv.x * 6.0 + t * 0.6) * 0.004 + sin(uv.x * 17.0 - t * 0.9) * 0.002;
+
+  vec3 col;
+  if (uv.y < wl) {
+    col = sky(uv);
+  } else {
+    col = surface(uv, wl);
+    // 水平线上的一条细亮边（只在水面附近，不做成硬白线）
+    col += vec3(1.0, 0.93, 0.80) * exp(-abs(uv.y - wl) * 420.0) * 0.14 * uWarm;
+  }
+
+  // 沉入水下：整体换成水下画面
+  float sub = smoothstep(0.14, 0.80, dive);
+  if (sub > 0.0) {
+    col = mix(col, underwater(uv, wl), sub);
+  }
+
+  // 暗角 + 一点点颗粒
+  vec2 c = uv - 0.5;
+  float vig = smoothstep(0.95, 0.30, length(c * vec2(1.02, 1.12)));
+  col *= mix(0.82, 1.0, vig);
+  float grain = hash(uv * uRes + t * 60.0) - 0.5;
+  col += grain * uGrain;
+
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
+
+const QUALITY = {
+  low: { dpr: 1.0, grain: 0.010 },
+  medium: { dpr: 1.35, grain: 0.010 },
+  high: { dpr: 2.0, grain: 0.008 },
+};
+
+const DEFAULTS = {
+  dive: 0,
+  sun: [0.705, 0.515],
+  warm: 1.0,
+  quality: 'medium',
+  speed: 1.0,
+  paused: false,
+};
+
+function createOcean(canvas, options = {}) {
+  const opts = { ...DEFAULTS, ...options };
+  const gl = canvas.getContext('webgl', {
+    antialias: false,
+    alpha: false,
+    premultipliedAlpha: false,
+    powerPreference: 'high-performance',
+  });
+  if (!gl) {
+    console.warn('[ocean] WebGL 不可用');
+    return null;
+  }
+
+  function compile(type, src) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error('[ocean] shader 编译失败：', gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return null;
+    }
+    return shader;
+  }
+
+  const vs = compile(gl.VERTEX_SHADER, VERT);
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG);
+  if (!vs || !fs) return null;
+
+  const program = gl.createProgram();
+  gl.attachShader(program, vs);
+  gl.attachShader(program, fs);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    console.error('[ocean] program 链接失败：', gl.getProgramInfoLog(program));
+    return null;
+  }
+  gl.useProgram(program);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const aPos = gl.getAttribLocation(program, 'aPos');
+  gl.enableVertexAttribArray(aPos);
+  gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+  const uni = {
+    res: gl.getUniformLocation(program, 'uRes'),
+    time: gl.getUniformLocation(program, 'uTime'),
+    dive: gl.getUniformLocation(program, 'uDive'),
+    sun: gl.getUniformLocation(program, 'uSun'),
+    warm: gl.getUniformLocation(program, 'uWarm'),
+    grain: gl.getUniformLocation(program, 'uGrain'),
+  };
+
+  let width = 0;
+  let height = 0;
+  let raf = 0;
+  const start = performance.now();
+  let lastDraw = 0;
+
+  function resize() {
+    const q = QUALITY[opts.quality] || QUALITY.medium;
+    const dpr = Math.min(window.devicePixelRatio || 1, q.dpr);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
+    const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (w === width && h === height) return;
+    width = w;
+    height = h;
+    canvas.width = w;
+    canvas.height = h;
+    gl.viewport(0, 0, w, h);
+  }
+
+  function draw(now) {
+    resize();
+    const q = QUALITY[opts.quality] || QUALITY.medium;
+    const t = ((now - start) / 1000) * opts.speed;
+
+    gl.uniform2f(uni.res, width, height);
+    gl.uniform1f(uni.time, t);
+    gl.uniform1f(uni.dive, opts.dive);
+    gl.uniform2f(uni.sun, opts.sun[0], opts.sun[1]);
+    gl.uniform1f(uni.warm, opts.warm);
+    gl.uniform1f(uni.grain, q.grain);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    if (opts.paused) return;
+    if (now - lastDraw < 32) return;   // 30fps 就够，省电
+    lastDraw = now;
+    draw(now);
+  }
+
+  resize();
+  draw(performance.now());
+  raf = requestAnimationFrame(frame);
+
+  return {
+    setDive(v) {
+      opts.dive = Math.min(1, Math.max(0, v));
+    },
+    setOptions(next = {}) {
+      Object.assign(opts, next);
+    },
+    resize() {
+      width = 0;
+      resize();
+      draw(performance.now());
+    },
+    pause() {
+      opts.paused = true;
+    },
+    resume() {
+      opts.paused = false;
+    },
+    destroy() {
+      cancelAnimationFrame(raf);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    },
+  };
+}
+
+js
+
+
+/* 纸间账本 · 前端演示页的交互
+   1) 起 WebGL 海面，滚动决定「下沉」进度
+   2) 顶部导航滚动后加深
+   3) 一句话记账的前端演示（不写库，纯本地数组） */
+
+const canvas = document.getElementById('ocean');
+let ocean = null;
+try {
+  ocean = window.createOcean(canvas, {
+    dive: 0,
+    sun: [0.705, 0.515],
+    warm: 1.0,
+    quality: 'medium',
+  });
+} catch (error) {
+  // WebGL 不可用时就退回纯色背景，页面其余部分照常可用
+  console.error('[ocean] init failed:', error);
+  document.body.classList.add('no-webgl');
+}
+
+/* ---------- 滚动 → 下潜 ---------- */
+const hero = document.querySelector('.o-hero');
+let raf = 0;
+
+function syncDive() {
+  raf = 0;
+  const span = Math.max(hero.offsetHeight * 1.05, 1);
+  const dive = Math.min(1, Math.max(0, window.scrollY / span));
+  if (ocean) ocean.setDive(dive);
+  document.getElementById('topnav').classList.toggle('is-stuck', window.scrollY > 24);
+}
+
+function onScroll() {
+  if (!raf) raf = requestAnimationFrame(syncDive);
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => { requestAnimationFrame(syncDive); });
+syncDive();
+
+/* ---------- 一句话记账：极简前端解析 ---------- */
+const CATS = [
+  ['餐饮', ['早', '午', '晚', '饭', '咖啡', '奶茶', '外卖', '餐', '星巴克', '瑞幸']],
+  ['交通', ['打车', '地铁', '公交', '高铁', '加油', '停车', '机票']],
+  ['购物', ['淘宝', '京东', '买', '衣服', '鞋', '超市']],
+  ['居住', ['房租', '水电', '物业', '燃气']],
+  ['娱乐', ['电影', '游戏', '会员', '演出', '演唱会']],
+  ['医疗', ['药', '医院', '体检', '挂号']],
+  ['教育', ['课', '书', '学费', '培训']],
+];
+
+const NUM = /(\d+(?:\.\d+)?)\s*(k|千|w|万)?/gi;
+
+function classify(text) {
+  for (const [cat, words] of CATS) {
+    if (words.some((w) => text.includes(w))) return cat;
+  }
+  return '其他';
+}
+
+function parse(input) {
+  const text = input.trim();
+  if (!text) return [];
+  const hits = [...text.matchAll(NUM)];
+  if (!hits.length) return [];
+
+  const out = [];
+  hits.forEach((hit, i) => {
+    const from = i === 0 ? 0 : hits[i - 1].index + hits[i - 1][0].length;
+    const seg = text.slice(from, hit.index + hit[0].length);
+    let amount = parseFloat(hit[1]);
+    const unit = (hit[2] || '').toLowerCase();
+    if (unit === 'k' || unit === '千') amount *= 1000;
+    if (unit === 'w' || unit === '万') amount *= 10000;
+    if (!amount) return;
+    out.push({
+      amount,
+      category: classify(seg),
+      note: seg.replace(hit[0], '').replace(/[，,。\s]/g, '') || '记一笔',
+      income: /到账|工资|收入|退款/.test(seg),
+    });
+  });
+  return out.slice(0, 10);
+}
+
+const drafts = document.getElementById('drafts');
+const empty = document.getElementById('empty');
+const composer = document.getElementById('composer');
+const input = document.getElementById('say');
+
+function render(list) {
+  drafts.innerHTML = '';
+  if (!list.length) {
+    drafts.hidden = true;
+    empty.hidden = false;
+    empty.textContent = '没看出金额（试一句「午饭 32」）。';
+    return;
+  }
+  empty.hidden = true;
+  drafts.hidden = false;
+
+  list.forEach((d, i) => {
+    const row = document.createElement('div');
+    row.className = 'o-draft';
+    row.innerHTML = `
+      <span class="amount">${d.income ? '+' : '−'}¥${d.amount.toFixed(2)}</span>
+      <span class="cat">${d.category}</span>
+      <span class="meta">${d.note}</span>
+      <button type="button" class="primary">确认入账</button>
+      <button type="button">丢弃</button>`;
+    const [ok, drop] = row.querySelectorAll('button');
+    ok.addEventListener('click', () => {
+      row.style.opacity = '0.45';
+      ok.textContent = '已入账';
+      ok.disabled = true;
+      drop.disabled = true;
+    });
+    drop.addEventListener('click', () => row.remove());
+    drafts.appendChild(row);
+  });
+}
+
+composer.addEventListener('submit', (event) => {
+  event.preventDefault();
+  render(parse(input.value));
+});
+
+document.querySelectorAll('.o-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    input.value = chip.dataset.text;
+    render(parse(input.value));
+    input.focus();
+  });
+});
