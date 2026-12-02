@@ -1,7 +1,0 @@
-.git
-.env
-*.swp
-*.swo
-__pycache__/
-*.py[cod]
-data/*.db
