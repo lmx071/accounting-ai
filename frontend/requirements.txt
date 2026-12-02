@@ -1,8 +1,0 @@
-fastapi==0.163.1
-uvicorn==0.54.0
-python-dotenv==1.2.4
-dashscope==2.1.0
-requests==2.34.2
-python-multipart==0.0.34
-pydantic==2.14.3
-typing_extensions==4.16.0
