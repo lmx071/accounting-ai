@@ -1,6 +1,3 @@
-html
-
-
 <!doctype html>
 <html lang="zh-CN">
 <head>
@@ -26,127 +23,101 @@ html
   <a class="cta" href="#flow">开始记账</a>
 </header>
 
+<div class="o-banner" id="banner" role="alert" hidden></div>
+
 <main id="top">
 
   <!-- 首屏 -->
   <section class="o-hero">
-    <p class="o-eyebrow">对话即记账 · 本地优先</p>
+    <p class="o-eyebrow">对话即记账 · 后端落库</p>
     <h1 class="o-h1">把每一笔，<br />交给一句话。</h1>
-    <p class="o-lede">说「昨天打车 28」，剩下的交给我。<br />数据只存在你自己的电脑里。</p>
+    <p class="o-lede">说一句「午餐花了 35 元」，后端解析成待确认的账目，<br />你核对、确认，才写进数据库。</p>
     <div class="o-actions">
       <a class="o-cta" href="#flow">开始记账</a>
-      <a class="o-ghost" href="#stats">看看示例总览</a>
+      <a class="o-ghost" href="#stats">看看账本</a>
     </div>
     <div class="o-bottom">
-      <span>本地 SQLite · 不上传 · 随时可导出</span>
+      <span>FastAPI + SQLite · 数据在你的后端</span>
       <a class="o-scrollhint" href="#stats">往下滚，沉进海里 <span class="arrow">↓</span></a>
     </div>
   </section>
 
-  <!-- 数据 -->
+  <!-- 查账（GET /query?question=…，后端用大模型解析你的问题） -->
   <section class="o-section" id="stats">
     <div class="o-rowhead">
-      <h2 class="o-h2">这个月</h2>
-      <span class="o-muted">2026 年 11 月 · 示例数据</span>
+      <h2 class="o-h2">查账</h2>
+      <span class="o-muted">GET /query —— 用一句话问，后端算完再回答</span>
     </div>
 
-    <div class="o-cards">
-      <article class="o-card">
-        <p class="o-value">¥8,791</p>
-        <p class="o-label">本月支出</p>
-        <p class="o-note">按分类、按天都能拆开看</p>
-      </article>
-      <article class="o-card">
-        <p class="o-value">32</p>
-        <p class="o-label">记账笔数</p>
-        <p class="o-note">平均每条 6 秒说完</p>
-      </article>
-      <article class="o-card">
-        <p class="o-value">19 分钟</p>
-        <p class="o-label">省下的时间</p>
-        <p class="o-note">不用打开表格、不用对账</p>
-      </article>
+    <form class="o-composer" id="asker" autocomplete="off">
+      <label class="o-sr" for="question">问一句</label>
+      <input id="question" name="question" type="text"
+             placeholder="例如：本月消费 / 最近三天花了多少 / 餐饮花了多少" />
+      <button class="o-send" type="submit" aria-label="查询">↑</button>
+    </form>
+
+    <div class="o-chips" id="ask-chips">
+      <button type="button" class="o-chip" data-q="本月消费">本月消费</button>
+      <button type="button" class="o-chip" data-q="最近三天花了多少">最近三天</button>
+      <button type="button" class="o-chip" data-q="餐饮花了多少">餐饮</button>
+      <button type="button" class="o-chip" data-q="各类别消费排名">分类排名</button>
     </div>
 
-    <article class="o-chartcard">
-      <div class="o-rowhead">
-        <h3 class="o-h3">近 30 天支出</h3>
-        <span class="o-muted">单日最高 ¥4,046</span>
-      </div>
-      <svg class="o-spark" viewBox="0 0 640 140" preserveAspectRatio="none" role="img"
-           aria-label="近 30 天每日支出折线图">
-        <defs>
-          <linearGradient id="fillBlue" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4C6FFF" stop-opacity="0.20" />
-            <stop offset="100%" stop-color="#4C6FFF" stop-opacity="0" />
-          </linearGradient>
-        </defs>
-        <path class="o-spark-fill" fill="url(#fillBlue)"
-              d="M0,118 L22,110 L44,114 L66,96 L88,108 L110,112 L132,104 L154,110 L176,100 L198,106
-                 L220,102 L242,110 L264,96 L286,104 L308,22 L330,96 L352,72 L374,88 L396,100 L418,104
-                 L440,96 L462,102 L484,94 L506,100 L528,96 L550,104 L572,98 L594,90 L616,100 L640,44
-                 L640,140 L0,140 Z" />
-        <path class="o-spark-line" fill="none" stroke="#4C6FFF" stroke-width="2"
-              stroke-linejoin="round" stroke-linecap="round"
-              d="M0,118 L22,110 L44,114 L66,96 L88,108 L110,112 L132,104 L154,110 L176,100 L198,106
-                 L220,102 L242,110 L264,96 L286,104 L308,22 L330,96 L352,72 L374,88 L396,100 L418,104
-                 L440,96 L462,102 L484,94 L506,100 L528,96 L550,104 L572,98 L594,90 L616,100 L640,44" />
-        <circle class="o-spark-dot" cx="308" cy="22" r="4" fill="#4C6FFF" />
-      </svg>
-      <div class="o-axis">
-        <span>10-26</span><span>11-02</span><span>11-09</span><span>11-16</span><span>11-23</span><span>11-25</span>
-      </div>
+    <article class="o-answer" id="answer" aria-live="polite">
+      <p class="o-answer-empty">问一句话，后端会把结果算好、拼成一段回答返回。</p>
     </article>
   </section>
 
-  <!-- 记账：这一块是纯前端演示，没有后端 -->
+  <!-- 记账：解析 → 核对 → 写入后端 -->
   <section class="o-section" id="flow">
     <div class="o-rowhead">
       <h2 class="o-h2">记账</h2>
-      <span class="o-muted">这一步是纯前端演示：不会真的写库</span>
+      <span class="o-muted">POST /parse/text 解析 → 你确认 → POST /record/commit 写库</span>
     </div>
 
     <form class="o-composer" id="composer" autocomplete="off">
       <label class="o-sr" for="say">说一句话</label>
       <input id="say" name="say" type="text"
-             placeholder="说一句话记账，例如「午饭 32，打车 28，咖啡 19」" />
-      <button class="o-send" type="submit" aria-label="记账">↑</button>
+             placeholder="说一句话记账，例如「午餐花了 35 元」" />
+      <button class="o-send" id="send" type="submit" aria-label="记账">↑</button>
     </form>
 
     <div class="o-chips" id="chips">
-      <button type="button" class="o-chip" data-text="昨天打车 28">昨天打车 28</button>
+      <button type="button" class="o-chip" data-text="午餐花了35元">午餐花了35元</button>
       <button type="button" class="o-chip" data-text="午饭 32，打车 28，咖啡 19">三笔混写</button>
-      <button type="button" class="o-chip" data-text="工资到账 12000">工资到账</button>
+      <button type="button" class="o-chip" data-text="昨天打车 28">昨天打车 28</button>
     </div>
 
     <div class="o-drafts" id="drafts" hidden></div>
-    <p class="o-empty" id="empty">还没有待确认的卡片。上面写一句试试。</p>
+    <p class="o-empty" id="empty">输入一句话后，先由后端解析成待确认卡片；点「确认入账」才会真正写进数据库。</p>
   </section>
 
   <!-- 本地 -->
   <section class="o-section" id="local">
     <div class="o-split">
       <div>
-        <h2 class="o-h2">数据在你自己的电脑里</h2>
-        <p class="o-lede">没有云端、没有账号。所有流水、预算、小票都写在本机的
-          <code>data/bookkeeping.db</code> 里，想备份就复制这个文件。</p>
+        <h2 class="o-h2">数据在小组的后端里</h2>
+        <p class="o-lede">前端只是界面，数据由 FastAPI 写进后端的
+          <code>data/</code> 下的 SQLite。想备份就复制那个文件。</p>
       </div>
       <ul class="o-facts">
-        <li><span>存储</span><b>SQLite 单文件</b></li>
-        <li><span>上传</span><b>完全不联网</b></li>
-        <li><span>导出</span><b>CSV · UTF-8 BOM</b></li>
-        <li><span>删除</span><b>删掉 data 目录即可</b></li>
+        <li><span>后端</span><b>FastAPI + SQLite</b></li>
+        <li><span>接口</span><b>parse / commit / query</b></li>
+        <li><span>跨域</span><b>已开 CORS</b></li>
+        <li><span>部署</span><b>改 js/config.js 的地址</b></li>
       </ul>
     </div>
   </section>
 
   <footer class="o-footer" id="about">
-    <span>纸间账本 · 前端演示页（背景是 WebGL 画的，不是视频）</span>
+    <span>纸间账本 · 前端（背景是 WebGL 画的，数据来自后端 SQLite）</span>
     <span>纯 HTML / CSS / JS，无框架、无构建</span>
   </footer>
 </main>
 
 <script src="js/ocean-core.js"></script>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
 <script src="js/site.js"></script>
 </body>
 </html>
