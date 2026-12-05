@@ -5,3 +5,6 @@ data/*.db
 
 *.swp
 *.swo
+
+# 本地备份文件
+*.bak
