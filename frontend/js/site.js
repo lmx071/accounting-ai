@@ -168,6 +168,7 @@ async function commitRow(row, index) {
     row.querySelector('[data-act="drop"]').disabled = true;
     hideError();
     ask(lastQuestion);   // 立刻用后端的最新数据刷新那句回答
+    loadBudgetReport();   // 记账成功后刷新预算
   } catch (error) {
     button.disabled = false;
     button.textContent = '确认入账';
@@ -213,5 +214,184 @@ $$('#chips .o-chip').forEach((chip) => {
   });
 });
 
+
+/* ---------------- 预算管理 ---------------- */
+const budgetMonth = $('#budget-month');
+const budgetMessage = $('#budget-message');
+const budgetAlerts = $('#budget-alerts');
+const budgetSummary = $('#budget-summary');
+const budgetCategories = $('#budget-categories');
+
+function getCurrentMonth() {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+}
+
+budgetMonth.value = getCurrentMonth();
+
+function money(value) {
+  return '¥' + Number(value || 0).toLocaleString('zh-CN', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}
+
+function statusLabel(status) {
+  return {
+    safe: '正常',
+    warning: '接近预算上限',
+    over: '预算已用满或超支',
+  }[status] || '未设置';
+}
+
+function renderBudgetReport(result) {
+  const data = result.data || {};
+  const total = data.total || {};
+
+  budgetSummary.innerHTML = `
+    <div class="budget-stat">
+      <div class="budget-stat-label">本月总预算</div>
+      <div class="budget-stat-value">${money(total.budget)}</div>
+    </div>
+    <div class="budget-stat">
+      <div class="budget-stat-label">本月累计支出</div>
+      <div class="budget-stat-value">${money(total.spent)}</div>
+    </div>
+    <div class="budget-stat">
+      <div class="budget-stat-label">剩余预算</div>
+      <div class="budget-stat-value">${money(total.remain)}</div>
+    </div>`;
+
+  const alerts = Array.isArray(data.alerts) ? data.alerts : [];
+  budgetAlerts.innerHTML = alerts
+    .map(message => `<div class="budget-alert">${esc(message)}</div>`)
+    .join('');
+
+  const categories = Array.isArray(data.categories) ? data.categories : [];
+
+  if (!categories.length) {
+    budgetCategories.innerHTML =
+      '<p class="o-empty">本月还没有设置分类预算。</p>';
+    return;
+  }
+
+  budgetCategories.innerHTML = categories.map(item => {
+    const ratio = Math.max(0, Number(item.ratio) || 0);
+    const percent = (ratio * 100).toFixed(0);
+    const width = Math.min(100, ratio * 100);
+    const status = ['safe', 'warning', 'over'].includes(item.status)
+      ? item.status : 'safe';
+
+    return `
+      <div class="budget-category-card">
+        <div class="budget-category-head">
+          <strong>${esc(item.category)}</strong>
+          <span class="budget-status ${status}">${statusLabel(status)}</span>
+        </div>
+        <div class="budget-progress">
+          <div class="budget-progress-fill ${status}"
+               style="width:${width}%"></div>
+        </div>
+        <div class="budget-category-meta">
+          已使用 ${percent}% · 预算 ${money(item.budget)}<br>
+          已支出 ${money(item.spent)} · 剩余 ${money(item.remain)}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function loadBudgetReport() {
+  const month = budgetMonth.value;
+  if (!month) return;
+
+  budgetMessage.textContent = '正在加载预算报告……';
+
+  try {
+    const result = await API.getBudgetReport(month);
+    if (!result || result.success !== true) {
+      throw new Error('后端没有成功返回预算报告');
+    }
+
+    renderBudgetReport(result);
+    budgetMessage.textContent = `${month} 预算报告已更新`;
+    hideError();
+  } catch (error) {
+    budgetMessage.textContent = '预算报告加载失败';
+    showError(error.message);
+  }
+}
+
+$('#budget-refresh').addEventListener('click', loadBudgetReport);
+budgetMonth.addEventListener('change', loadBudgetReport);
+
+$('#budget-total-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const amount = Number($('#budget-total-amount').value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    budgetMessage.textContent = '请输入大于 0 的总预算金额';
+    return;
+  }
+
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  try {
+    const result = await API.setBudget({
+      month: budgetMonth.value,
+      category: '__TOTAL__',
+      amount,
+    });
+
+    if (!result || result.success !== true) {
+      throw new Error('总预算保存失败');
+    }
+
+    $('#budget-total-amount').value = '';
+    hideError();
+    await loadBudgetReport();
+  } catch (error) {
+    budgetMessage.textContent = '总预算保存失败';
+    showError(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+$('#budget-category-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  const amount = Number($('#budget-category-amount').value);
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    budgetMessage.textContent = '请输入大于 0 的分类预算金额';
+    return;
+  }
+
+  const button = event.currentTarget.querySelector('button[type="submit"]');
+  button.disabled = true;
+
+  try {
+    const result = await API.setBudget({
+      month: budgetMonth.value,
+      category: $('#budget-category').value,
+      amount,
+    });
+
+    if (!result || result.success !== true) {
+      throw new Error('分类预算保存失败');
+    }
+
+    $('#budget-category-amount').value = '';
+    hideError();
+    await loadBudgetReport();
+  } catch (error) {
+    budgetMessage.textContent = '分类预算保存失败';
+    showError(error.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 /* ---------------- 启动 ---------------- */
 ask(lastQuestion);
+loadBudgetReport();

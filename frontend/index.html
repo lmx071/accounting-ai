@@ -17,6 +17,7 @@
   <nav class="links">
     <a href="#stats">数据</a>
     <a href="#flow">记账</a>
+    <a href="#budget">预算</a>
     <a href="#local">本地</a>
     <a href="#about">关于</a>
   </nav>
@@ -90,6 +91,56 @@
 
     <div class="o-drafts" id="drafts" hidden></div>
     <p class="o-empty" id="empty">输入一句话后，先由后端解析成待确认卡片；点「确认入账」才会真正写进数据库。</p>
+  </section>
+
+  <!-- 预算管理：设置预算并查看后端统计 -->
+  <section class="o-section" id="budget">
+    <div class="o-rowhead">
+      <h2 class="o-h2">预算管理</h2>
+      <span class="o-muted">设置每月预算，实时了解消费进度</span>
+    </div>
+
+    <div class="budget-toolbar">
+      <label for="budget-month">查看月份</label>
+      <input id="budget-month" type="month" />
+      <button type="button" class="budget-button" id="budget-refresh">刷新报告</button>
+    </div>
+
+    <div class="budget-forms">
+      <form id="budget-total-form" class="budget-panel">
+        <h3 class="o-h3">设置每月总预算</h3>
+        <label for="budget-total-amount">总预算金额（元）</label>
+        <input id="budget-total-amount" type="number" min="0.01" step="0.01"
+               placeholder="例如：3000" required />
+        <button type="submit" class="budget-button">保存总预算</button>
+      </form>
+
+      <form id="budget-category-form" class="budget-panel">
+        <h3 class="o-h3">设置分类预算</h3>
+        <label for="budget-category">消费分类</label>
+        <select id="budget-category" required>
+          <option value="餐饮">餐饮</option>
+          <option value="交通">交通</option>
+          <option value="购物">购物</option>
+          <option value="娱乐">娱乐</option>
+          <option value="居住">居住</option>
+          <option value="医疗">医疗</option>
+          <option value="教育">教育</option>
+          <option value="其他">其他</option>
+        </select>
+        <label for="budget-category-amount">预算金额（元）</label>
+        <input id="budget-category-amount" type="number" min="0.01" step="0.01"
+               placeholder="例如：500" required />
+        <button type="submit" class="budget-button">保存分类预算</button>
+      </form>
+    </div>
+
+    <p id="budget-message" class="budget-message" role="status" aria-live="polite"></p>
+    <div id="budget-alerts" class="budget-alerts" aria-live="polite"></div>
+    <div id="budget-summary" class="budget-summary">
+      <p class="o-empty">正在加载预算报告……</p>
+    </div>
+    <div id="budget-categories" class="budget-categories"></div>
   </section>
 
   <!-- 本地 -->

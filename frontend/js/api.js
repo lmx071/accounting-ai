@@ -65,6 +65,10 @@ const API = (() => {
     commit: (record) => request('/record/commit', { method: 'POST', body: record }),
     /** 自然语言查账：question 走 query 参数 */
     query: (question) => request('/query?question=' + encodeURIComponent(question)),
+    /** 设置预算 */
+    setBudget: (budget) => request('/budget/set', { method: 'POST', body: budget }),
+    /** 获取指定月份的预算报告 */
+    getBudgetReport: (month) => request('/budget/report?month=' + encodeURIComponent(month)),
     /** 健康检查 */
     health: () => request('/health'),
   };
