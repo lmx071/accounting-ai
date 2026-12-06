@@ -27,11 +27,17 @@
 4. **数据持久层（存储）**：采用参数化 SQL 语句防范注入风险，将确认后的账单数据持久化存储至 SQLite 数据库。
 
 ## 3. 项目目录说明
-- `frontend/`：前端代码
+- `frontend/`: 前端代码
   - `css/`：样式表文件
+    -`styles.css`: 页面颜色、布局、字体、动画样式等
   - `js/`：核心交互脚本（含 `api.js` 接口请求与 `ocean-core.js` WebGL 动画）
+    -`js/ocean-core.js`：海洋背景动画效果
+    -`site.js`：页面滚动、记账演示、输入解析和交互
+    -`config.js`：配置后端地址
+    -`api.js`：	封装前后端通信
   - `index.html`：前端入口页面
 - `backend/`：后端核心业务逻辑
+  -`_init_.py`：backend包初始化文件，声明Python模块
   - `main.py`：FastAPI 接口主入口
   - `llm.py`：大模型调用、Prompt 约束、异常降级逻辑
   - `account_service.py`：两步确认与核心业务处理层
@@ -42,6 +48,9 @@
 - `serve_all.py`：前后端同源挂载启动脚本
 - `Dockerfile` / `compose.yaml`：容器化编排与构建文件
 - `.env.example`：环境变量配置模板
+- `.gitignore`：控制哪些文件不上传 GitHub
+- `requirements.txt`：记录 Python 项目依赖
+- `.dockerignore`：排除不需要参与镜像构建的文件
 
 ## 4. 本地运行与 Docker 容器部署
 
