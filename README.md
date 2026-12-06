@@ -85,6 +85,7 @@ pip list
 
 复制 .env.example 文件并重命名为 .env，根据实际情况填写所需的模型配置和 API Key。
 (其中，使用千问云端模型时需要配置有效的 DASHSCOPE_API_KEY；使用 Ollama 本地模型时，需要确保 Ollama 服务已启动，并正确配置模型服务地址及模型名称。)
+
 说明：*本项目的 .gitignore 已做严格配置，忽略本地 .env 文件，避免敏感配置信息（如真实API Key）被意外提交至 GitHub。
 
 6.**本地备用大模型配置 (Ollama)**：
