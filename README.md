@@ -46,7 +46,8 @@
 - `data/`：SQLite 数据库存放目录（本地运行时自动生成 db 文件）
 - `docs.md`：项目设计与答辩文档
 - `serve_all.py`：前后端同源挂载启动脚本
-- `Dockerfile` / `compose.yaml`：容器化编排与构建文件
+- `Dockerfile`：制作 Docker 镜像
+- `compose.yaml`：定义容器运行方式
 - `.env.example`：环境变量配置模板
 - `.gitignore`：控制哪些文件不上传 GitHub
 - `requirements.txt`：记录 Python 项目依赖
