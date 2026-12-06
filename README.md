@@ -10,8 +10,9 @@
 
 项目答辩 PPT：
 
-- [下载项目答辩 PPT（PPTX）](docs/Accounting-AI-Presentation.pptx)
-
+- [下载项目答辩 PPT（PPTX）](<第3组智能体记账答辩PPT.pptx>)
+- 
+- [下载项目答辩 PDF](<第3组智能体记账答辩PPT.pdf>)
 ## 2. 项目技术栈与架构简述
 
 **核心技术栈：**
