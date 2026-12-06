@@ -37,7 +37,7 @@
     -`api.js`：	封装前后端通信
   - `index.html`：前端入口页面
 - `backend/`：后端核心业务逻辑
-  -`_init_.py`：backend包初始化文件，声明Python模块
+  - `_init_.py`：backend包初始化文件，声明Python模块
   - `main.py`：FastAPI 接口主入口
   - `llm.py`：大模型调用、Prompt 约束、异常降级逻辑
   - `account_service.py`：两步确认与核心业务处理层
