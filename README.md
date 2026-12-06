@@ -42,7 +42,7 @@
     - `site.js`：页面滚动、记账演示、输入解析和交互
     - `config.js`：配置后端地址
     - `api.js`：	封装前后端通信
-    - `index.html`：前端入口页面
+  - `index.html`：前端入口页面
 - `backend/`：后端核心业务逻辑
   - `_init_.py`：backend包初始化文件，声明Python模块
   - `main.py`：FastAPI 接口主入口
