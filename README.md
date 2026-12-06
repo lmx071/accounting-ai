@@ -45,11 +45,11 @@
   - `index.html`：前端入口页面
 - `backend/`：后端核心业务逻辑
   - `_init_.py`：backend包初始化文件，声明Python模块
-  - `main.py`：FastAPI 接口主入口
   - `llm.py`：大模型调用、Prompt 约束、异常降级逻辑
   - `account_service.py`：两步确认与核心业务处理层
   - `db.py`：SQLite 数据库初始化与基础操作
   - `check_budget.py`：预算模块功能校验与超支提醒逻辑
+- `main.py`：FastAPI 接口主入口
 - `data/`：SQLite 数据库存放目录（本地运行时自动生成 db 文件）
 - `docs.md`：项目设计文档
 - `第3组智能体记账答辩PPT.pptx`
