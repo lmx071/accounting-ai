@@ -48,6 +48,7 @@
 **本地运行**
 
 1.环境要求
+
 Python 3.12
 pip（Python 包管理工具）
 Git（用于获取项目代码）
@@ -92,14 +93,23 @@ python serve_all.py
 启动后访问：http://127.0.0.1:8000即可使用。
 
 **Docker容器部署**
+
 1.在项目根目录下执行：
+
 docker compose up -d --build
+
 2.查看容器运行状态：
+
 docker compose ps
+
 3.查看运行日志：
+
 docker compose logs -f
+
 4.停止服务：
+
 docker compose down
+
 ## 5. MVP核心功能与技术保障
 -**MVP核心功能**
 - [x] **自然语言记账**
