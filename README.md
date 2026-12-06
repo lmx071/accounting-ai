@@ -54,24 +54,29 @@
 
 2.获取项目代码
 
-git clone https://github.com/lmx071/accounting-ai.git
-cd accounting-ai
+- git clone https://github.com/lmx071/accounting-ai.git
+- cd accounting-ai
 
 3.创建并激活 Python 虚拟环境
 
-*Windows PowerShell：
+- Windows PowerShell：
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-*Linux / macOS：
+
+- Linux / macOS：
 python3 -m venv .venv
 source .venv/bin/activate
 
 4.安装项目依赖
 
 激活虚拟环境后，执行：
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-安装完成后，可以执行以下命令检查依赖：pip list
+
+- python -m pip install --upgrade pip
+- pip install -r requirements.txt
+
+安装完成后，可以执行以下命令检查依赖：
+
+- pip list
 
 5.配置环境变量
 
@@ -110,7 +115,7 @@ docker compose logs -f
 docker compose down
 
 ## 5. MVP核心功能与技术保障
--**MVP核心功能**
+- **MVP核心功能**
 - [x] **自然语言记账**
   - **功能说明**：支持一句话快捷记账，AI自动提取并入库。
   - **验证方式**：在前端输入“午餐花了25元”，页面应弹出待确认卡片；点击确认后，底层通过 `/parse/text` 解析后，由 `/record/commit` 写入数据库。
@@ -126,7 +131,7 @@ docker compose down
 - [x] **预算设置与超支提醒**
   - **功能说明**：支持设定月度预算，实时计算超支比例并预警。
   - **验证方式**：设置本月餐饮预算为100元，再记一笔90元的餐饮消费；前端会读取 `/budget/report` 接口，返回 `warning` 状态并弹出提醒。
--**技术保障与防呆设计**
+- **技术保障与防呆设计**
 - [x] **两步确认机制**
   - **验证方式**：观察前端交互，输入文本后会生成“待确认”状态卡片，只有点击“确认入账”后，数据库的记录才会真正生成（也可通过Swagger的parse与commit接口分离测试）。
 - [x] **云端+本地双模型容灾（核心验证点）**
