@@ -48,36 +48,39 @@
 **本地运行**
 
 1.环境要求
+
 - Python 3.12
 - pip（Python 包管理工具）
 - Git（用于获取项目代码）
 
 2.获取项目代码
-
+```bash
 - git clone https://github.com/lmx071/accounting-ai.git
 - cd accounting-ai
-
+```
 3.创建并激活 Python 虚拟环境
 
 - Windows PowerShell：
+```bash
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-
+```
 - Linux / macOS：
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-
+```
 4.安装项目依赖
 
 激活虚拟环境后，执行：
-
-- python -m pip install --upgrade pip
-- pip install -r requirements.txt
-
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
 安装完成后，可以执行以下命令检查依赖：
-
-- pip list
-
+```bash
+pip list
+```
 5.配置环境变量
 
 复制 .env.example 文件并重命名为 .env，根据实际情况填写所需的模型配置和 API Key。
@@ -89,6 +92,7 @@ source .venv/bin/activate
    ```bash
    ollama pull qwen2.5:7b
    ollama pull qwen2.5vl:7b
+   ```
 
 7. **启动服务**
 ```bash
