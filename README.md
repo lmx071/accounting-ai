@@ -46,33 +46,45 @@
 ## 4. 本地运行与 Docker 容器部署
 
 **本地运行**
-1.Python 3.12
+
+1.环境要求
+Python 3.12
 pip（Python 包管理工具）
 Git（用于获取项目代码）
+
 2.获取项目代码
+
 git clone https://github.com/lmx071/accounting-ai.git
 cd accounting-ai
+
 3.创建并激活 Python 虚拟环境
+
 *Windows PowerShell：
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 *Linux / macOS：
 python3 -m venv .venv
 source .venv/bin/activate
+
 4.安装项目依赖
+
 激活虚拟环境后，执行：
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 安装完成后，可以执行以下命令检查依赖：pip list
+
 5.配置环境变量
+
 复制 .env.example 文件并重命名为 .env，根据实际情况填写所需的模型配置和 API Key。
 (其中，使用千问云端模型时需要配置有效的 DASHSCOPE_API_KEY；使用 Ollama 本地模型时，需要确保 Ollama 服务已启动，并正确配置模型服务地址及模型名称。)
 说明：*本项目的 .gitignore 已做严格配置，忽略本地 .env 文件，避免敏感配置信息（如真实API Key）被意外提交至 GitHub。
+
 6.**本地备用大模型配置 (Ollama)**：
    如果需要在断网环境下测试本地降级，请前往Ollama官网安装，并拉取所需模型：
    ```bash
    ollama pull qwen2.5:7b
    ollama pull qwen2.5vl:7b
+
 7. **启动服务**
 ```bash
 python serve_all.py
