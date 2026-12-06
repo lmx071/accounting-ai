@@ -36,13 +36,13 @@
 ## 3. 项目目录说明
 - `frontend/`: 前端代码
   - `css/`：样式表文件
-    -`styles.css`: 页面颜色、布局、字体、动画样式等
+    - `styles.css`: 页面颜色、布局、字体、动画样式等
   - `js/`：核心交互脚本（含 `api.js` 接口请求与 `ocean-core.js` WebGL 动画）
-    -`js/ocean-core.js`：海洋背景动画效果
-    -`site.js`：页面滚动、记账演示、输入解析和交互
-    -`config.js`：配置后端地址
-    -`api.js`：	封装前后端通信
-  - `index.html`：前端入口页面
+    - `js/ocean-core.js`：海洋背景动画效果
+    - `site.js`：页面滚动、记账演示、输入解析和交互
+    - `config.js`：配置后端地址
+    - `api.js`：	封装前后端通信
+    - `index.html`：前端入口页面
 - `backend/`：后端核心业务逻辑
   - `_init_.py`：backend包初始化文件，声明Python模块
   - `main.py`：FastAPI 接口主入口
