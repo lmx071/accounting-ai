@@ -45,46 +45,46 @@
 
 ## 4. 本地运行与 Docker 容器部署
 **本地运行**
-4.1.Python 3.12
+1.Python 3.12
 pip（Python 包管理工具）
 Git（用于获取项目代码）
-4.2 获取项目代码
+2.获取项目代码
 git clone https://github.com/lmx071/accounting-ai.git
 cd accounting-ai
-4.3 创建并激活 Python 虚拟环境
+3.创建并激活 Python 虚拟环境
 *Windows PowerShell：
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 *Linux / macOS：
 python3 -m venv .venv
 source .venv/bin/activate
-4.4 安装项目依赖
+4.安装项目依赖
 激活虚拟环境后，执行：
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 安装完成后，可以执行以下命令检查依赖：pip list
-4.5 配置环境变量
+5.配置环境变量
 复制 .env.example 文件并重命名为 .env，根据实际情况填写所需的模型配置和 API Key。
 (其中，使用千问云端模型时需要配置有效的 DASHSCOPE_API_KEY；使用 Ollama 本地模型时，需要确保 Ollama 服务已启动，并正确配置模型服务地址及模型名称。)
 说明：*本项目的 .gitignore 已做严格配置，忽略本地 .env 文件，避免敏感配置信息（如真实API Key）被意外提交至 GitHub。
- 4.6**本地备用大模型配置 (Ollama)**：
+6.**本地备用大模型配置 (Ollama)**：
    如果需要在断网环境下测试本地降级，请前往Ollama官网安装，并拉取所需模型：
    ```bash
    ollama pull qwen2.5:7b
    ollama pull qwen2.5vl:7b
-4.7 **启动服务**
+7. **启动服务**
 ```bash
 python serve_all.py
 ```
 启动后访问：http://127.0.0.1:8000即可使用。
 **Docker容器部署**
-在项目根目录下执行：
+1.在项目根目录下执行：
 docker compose up -d --build
-查看容器运行状态：
+2.查看容器运行状态：
 docker compose ps
-查看运行日志：
+3.查看运行日志：
 docker compose logs -f
-停止服务：
+4.停止服务：
 docker compose down
 ## 5. MVP核心功能与技术保障
 -**MVP核心功能**
@@ -103,7 +103,7 @@ docker compose down
 - [x] **预算设置与超支提醒**
   - **功能说明**：支持设定月度预算，实时计算超支比例并预警。
   - **验证方式**：设置本月餐饮预算为100元，再记一笔90元的餐饮消费；前端会读取 `/budget/report` 接口，返回 `warning` 状态并弹出提醒。
--**技术保障与防呆设计：**
+-**技术保障与防呆设计**
 - [x] **两步确认机制**
   - **验证方式**：观察前端交互，输入文本后会生成“待确认”状态卡片，只有点击“确认入账”后，数据库的记录才会真正生成（也可通过Swagger的parse与commit接口分离测试）。
 - [x] **云端+本地双模型容灾（核心验证点）**
