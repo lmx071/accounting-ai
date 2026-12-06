@@ -44,6 +44,7 @@
 - `.env.example`：环境变量配置模板
 
 ## 4. 本地运行与 Docker 容器部署
+
 **本地运行**
 1.Python 3.12
 pip（Python 包管理工具）
@@ -77,6 +78,7 @@ pip install -r requirements.txt
 python serve_all.py
 ```
 启动后访问：http://127.0.0.1:8000即可使用。
+
 **Docker容器部署**
 1.在项目根目录下执行：
 docker compose up -d --build
