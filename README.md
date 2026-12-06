@@ -49,9 +49,9 @@
 
 1.环境要求
 
-Python 3.12
-pip（Python 包管理工具）
-Git（用于获取项目代码）
+-Python 3.12
+-pip（Python 包管理工具）
+-Git（用于获取项目代码）
 
 2.获取项目代码
 
