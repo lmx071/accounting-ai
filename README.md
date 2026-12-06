@@ -103,21 +103,21 @@ python serve_all.py
 **Docker容器部署**
 
 1.在项目根目录下执行：
-
+```bash
 docker compose up -d --build
-
+```
 2.查看容器运行状态：
-
+```bash
 docker compose ps
-
+```
 3.查看运行日志：
-
+```bash
 docker compose logs -f
-
+```
 4.停止服务：
-
+```bash
 docker compose down
-
+```
 ## 5. MVP核心功能与技术保障
 - **MVP核心功能**
 - [x] **自然语言记账**
