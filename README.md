@@ -50,7 +50,9 @@
   - `db.py`：SQLite 数据库初始化与基础操作
   - `check_budget.py`：预算模块功能校验与超支提醒逻辑
 - `data/`：SQLite 数据库存放目录（本地运行时自动生成 db 文件）
-- `docs.md`：项目设计与答辩文档
+- `docs.md`：项目设计文档
+- `第3组智能体记账答辩PPT.pptx`
+- `第3组智能体记账答辩PPT.pdf`
 - `serve_all.py`：前后端同源挂载启动脚本
 - `Dockerfile`：制作 Docker 镜像
 - `compose.yaml`：定义容器运行方式
