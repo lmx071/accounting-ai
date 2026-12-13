@@ -723,3 +723,40 @@ main, .topnav { position: relative; z-index: 1; }
   }
 }
 
+/* 图片 OCR 上传区域布局 */
+.image-upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.image-upload label {
+  white-space: nowrap;
+}
+
+.image-upload input[type="file"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.image-upload button {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* 手机屏幕适配 */
+@media (max-width: 600px) {
+  .image-upload {
+    flex-wrap: wrap;
+  }
+
+  .image-upload button {
+    margin-left: auto;
+  }
+}
+
+/* 识别图片按钮稍微下移 */
+.image-upload button {
+  transform: translateY(8px);
+}

@@ -83,6 +83,20 @@
       <button class="o-send" id="send" type="submit" aria-label="记账">↑</button>
     </form>
 
+    <!-- 图片 OCR 记账 -->
+    <div class="image-upload">
+      <label for="receipt-image">或者上传小票 / 支付截图：</label>
+      <input
+        id="receipt-image"
+        type="file"
+        accept="image/*"
+      />
+      <button type="button" class="budget-button" id="image-upload-btn">
+        识别图片
+      </button>
+      <p id="image-status" aria-live="polite"></p>
+    </div>
+
     <div class="o-chips" id="chips">
       <button type="button" class="o-chip" data-text="午餐花了35元">午餐花了35元</button>
       <button type="button" class="o-chip" data-text="午饭 32，打车 28，咖啡 19">三笔混写</button>

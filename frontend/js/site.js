@@ -206,7 +206,55 @@ async function handleSubmit(event) {
 }
 
 $('#composer').addEventListener('submit', handleSubmit);
+/* ---------------- 图片 OCR 记账 ---------------- */
 
+const receiptInput = $('#receipt-image');
+const imageUploadBtn = $('#image-upload-btn');
+const imageStatus = $('#image-status');
+
+imageUploadBtn.addEventListener('click', async () => {
+  const file = receiptInput.files[0];
+
+  if (!file) {
+    imageStatus.textContent = '请先选择一张小票或支付截图。';
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    imageStatus.textContent = '请选择有效的图片文件。';
+    return;
+  }
+
+  imageUploadBtn.disabled = true;
+  imageUploadBtn.textContent = '识别中…';
+  imageStatus.textContent = '正在上传图片并进行 AI 识别，请稍候…';
+
+  try {
+    const result = await API.parseImage(file);
+    const record = result?.data?.record;
+
+    if (!record) {
+      throw new Error('图片识别完成，但没有返回有效账单。');
+    }
+
+    hideError();
+    renderDrafts([record]);
+
+    emptyHint.textContent =
+      '图片识别完成！请核对金额、分类、商户和备注，确认后才会写入数据库。';
+
+    imageStatus.textContent = '识别成功，请核对下方账单。';
+    renderAnswerHint('图片 OCR 识别完成，等待你确认入账。');
+
+  } catch (error) {
+    imageStatus.textContent = '图片识别失败。';
+    showError(error.message);
+
+  } finally {
+    imageUploadBtn.disabled = false;
+    imageUploadBtn.textContent = '识别图片';
+  }
+});
 $$('#chips .o-chip').forEach((chip) => {
   chip.addEventListener('click', () => {
     input.value = chip.dataset.text;
